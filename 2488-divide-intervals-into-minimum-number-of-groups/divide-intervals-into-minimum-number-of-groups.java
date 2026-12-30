@@ -2,30 +2,24 @@ class Solution {
     public int minGroups(int[][] intervals) {
         int n=intervals.length;
 
-        int[]start_times=new int [n];
-        int[] end_times=new int [n];
+       Arrays.sort(intervals,(a,b)->a[0]-b[0]);
+
+        PriorityQueue<Integer>pq=new PriorityQueue<>();
 
         //Start&end times
         for(int i=0;i<n;i++){
-            start_times[i]=intervals[i][0];
-            end_times[i]=intervals[i][1];
+            int start_times=intervals[i][0];
+            int end_times=intervals[i][1];
+        
+
+        if(!pq.isEmpty()&& pq.peek()<start_times){
+            pq.poll();
         }
+        pq.offer(end_times);
+    }
+        return pq.size();
 
-        //SORT
-        Arrays.sort(start_times);
-        Arrays.sort(end_times);
 
-        int end_ptr=0,grp_count=0;
-
-        //
-        for(int start:start_times){
-            if(start>end_times[end_ptr]){
-                end_ptr++;                       
-            }else{
-                grp_count++;
-            }
-        }
-        return grp_count;
         
     }
 }
