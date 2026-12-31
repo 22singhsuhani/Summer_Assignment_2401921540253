@@ -22,7 +22,7 @@ class Solution {
                 dp[i] += dp[i - 1];
             }
 
-            // Check two digits
+            // check two digits
             int two = Integer.parseInt(s.substring(i - 2, i));
 
             if (two >= 10 && two <= 26) {
